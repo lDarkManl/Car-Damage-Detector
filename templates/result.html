@@ -83,65 +83,73 @@
 
         <div class="card-header">
 
-            Информация об обнаруженных объектах
+            Статистика повреждений
 
         </div>
 
-        <div class="card shadow mt-4">
+        <div class="card-body">
 
-            <div class="card-header">
+            {% if class_statistics %}
 
-                Статистика повреждений
+                <table class="table">
 
-            </div>
+                    <thead>
 
-            <div class="card-body">
+                    <tr>
 
-                {% if class_statistics %}
+                        <th>Класс</th>
 
-                    <table class="table">
+                        <th>Количество</th>
 
-                        <thead>
+                    </tr>
 
-                        <tr>
+                    </thead>
 
-                            <th>Класс</th>
+                    <tbody>
 
-                            <th>Количество</th>
+                    {% for class_name, count in class_statistics.items %}
 
-                        </tr>
+                    <tr>
 
-                        </thead>
+                        <td>
 
-                        <tbody>
+                            {{ class_name }}
 
-                        {% for class_name, count in class_statistics.items %}
+                        </td>
 
-                        <tr>
+                        <td>
 
-                            <td>
+                            {{ count }}
 
-                                {{ class_name }}
+                        </td>
 
-                            </td>
+                    </tr>
 
-                            <td>
+                    {% endfor %}
 
-                                {{ count }}
+                    </tbody>
 
-                            </td>
+                </table>
 
-                        </tr>
+            {% else %}
 
-                        {% endfor %}
+                <div class="alert alert-warning">
 
-                        </tbody>
+                    Повреждения не обнаружены
 
-                    </table>
+                </div>
 
-                {% endif %}
+            {% endif %}
 
-            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow mt-4">
+
+        <div class="card-header">
+
+            Информация об обнаруженных объектах
 
         </div>
 
@@ -171,11 +179,23 @@
 
                 <tr>
 
-                    <td>{{ forloop.counter }}</td>
+                    <td>
 
-                    <td>{{ detection.class_name }}</td>
+                        {{ forloop.counter }}
 
-                    <td>{{ detection.confidence }}</td>
+                    </td>
+
+                    <td>
+
+                        {{ detection.class_name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ detection.confidence }}
+
+                    </td>
 
                 </tr>
 
@@ -203,7 +223,7 @@
 
         <div class="card-header">
 
-            Статистика
+            Статистика анализа
 
         </div>
 
@@ -211,7 +231,11 @@
 
             <p>
 
-                <strong>Количество найденных объектов:</strong>
+                <strong>
+
+                    Количество найденных объектов:
+
+                </strong>
 
                 {{ detections|length }}
 
@@ -219,9 +243,71 @@
 
             <p>
 
-                <strong>Время инференса:</strong>
+                <strong>
+
+                    Время инференса:
+
+                </strong>
 
                 {{ inference_time }} сек.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow mt-4">
+
+        <div class="card-header">
+
+            Параметры предварительной обработки
+
+        </div>
+
+        <div class="card-body">
+
+            <p>
+
+                <strong>
+
+                    Контрастность:
+
+                </strong>
+
+                {{ contrast }}
+
+            </p>
+
+            <p>
+
+                <strong>
+
+                    Яркость:
+
+                </strong>
+
+                {{ brightness }}
+
+            </p>
+
+            <p>
+
+                <strong>
+
+                    CLAHE:
+
+                </strong>
+
+                {% if use_clahe %}
+
+                    Да
+
+                {% else %}
+
+                    Нет
+
+                {% endif %}
 
             </p>
 
